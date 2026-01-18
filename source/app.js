@@ -1,11 +1,12 @@
 import React, {useState, useEffect} from 'react';
-import {Text, Box, useInput} from 'ink';
+import {Text, Box, useInput, Newline} from 'ink';
 import BigText from 'ink-big-text';
 
-export default function App({min = 25}) {
+export default function App({min = 25, mode = 'work'}) {
 	const [isStarted, setIsStarted] = useState(false);
 	const [minutes, setMinutes] = useState(min);
 	const [seconds, setSeconds] = useState(0);
+	const [modeValue, setModeValue] = useState(mode);
 
 	const reset = () => {
 		setMinutes(min);
@@ -32,11 +33,24 @@ export default function App({min = 25}) {
 				setMinutes(minutes => minutes - 1);
 				setSeconds(59);
 			}
+
+			if (minutes === 0 && seconds === 0) {
+				if (modeValue === 'work') {
+					setModeValue('break');
+					setMinutes(5);
+					setSeconds(0);
+					setIsStarted(false);
+				} else {
+					setModeValue('work');
+					setMinutes(min);
+					setSeconds(0);
+					setIsStarted(false);
+				}
+			}
 		}, 1000);
 
 		return () => clearInterval(interval);
-	}, [isStarted, minutes, seconds]);
-
+	}, [isStarted, minutes, seconds, modeValue]);
 
 	return (
 		<Box
@@ -47,10 +61,22 @@ export default function App({min = 25}) {
 		>
 			<Box flexDirection="column" alignItems="center" paddingBottom={2}>
 				<Text color="green" bold>
-					🍅 Pomodoro Timer
+					🍅 Pomodoro Timer 🍅
+				</Text>
+				<Newline />
+				<Text color={modeValue === 'work' ? 'red' : 'blue'} bold>
+					Mode: {modeValue.toUpperCase()}
 				</Text>
 				<BigText
-					colors={['white', 'green']}
+					colors={
+						isStarted
+							? modeValue === 'work'
+								? ['white', 'green']
+								: ['white', 'green']
+							: modeValue === 'work'
+							? ['#FFA500', 'white']
+							: ['blue', 'white']
+					}
 					text={`${minutes.toString().padStart(2, '0')}:${seconds
 						.toString()
 						.padStart(2, '0')}`}
