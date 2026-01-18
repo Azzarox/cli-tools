@@ -11,15 +11,28 @@ $ npm install --global pomodoro
 ## CLI
 
 ```
-$ pomodoro --help
+$ pomodoro [options]
 
-  Usage
-    $ pomodoro
+Options
+  --min <number>   Work session duration in minutes (default: 25)
+  --mode <string>  Starting mode: 'work' or 'break' (default: 'work')
 
-  Options
-    --name  Your name
+Examples
+  $ pomodoro
+  Start with default settings (25 min work session)
 
-  Examples
-    $ pomodoro --name=Jane
-    Hello, Jane
+  $ pomodoro --min=30
+  Start with 30 minute work sessions
+
+  $ pomodoro --mode=break
+  Start in break mode (5 minutes)
+
+  $ pomodoro --min=45 --mode=work
+  Custom 45 minute work sessions
+
+Keyboard Controls
+  s - Start/Stop timer
+  m - Toggle between work/break modes
+  r - Reset timer
+  q - Quit (or Ctrl+C)
 ```

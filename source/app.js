@@ -4,6 +4,7 @@ import BigText from 'ink-big-text';
 import {useValidateArguments} from './hooks/useValidateArguments.js';
 import {useMode} from './hooks/useMode.js';
 import {useTimer} from './hooks/useTimer.js';
+import notifier from 'node-notifier';
 
 const WORK_MINUTES = 25;
 const BREAK_MINUTES = 5;
@@ -13,6 +14,15 @@ export default function App({min = WORK_MINUTES, mode = 'work'}) {
 	const {modeValue, toggleMode} = useMode(validMode);
 
 	const handleTimerComplete = useCallback(() => {
+		notifier.notify({
+			title: '🍅 Pomodoro Timer',
+			message:
+				modeValue === 'work'
+					? '✅ Work session complete! Time for a break.'
+					: '☕ Break over! Back to work.',
+			sound: true,
+			icon: '🍅',
+		});
 		toggleMode();
 	}, [toggleMode]);
 
