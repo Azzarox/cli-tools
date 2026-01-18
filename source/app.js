@@ -1,15 +1,33 @@
 import React, {useState, useEffect} from 'react';
 import {Text, Box, useInput, Newline} from 'ink';
 import BigText from 'ink-big-text';
+import {useValidateArguments} from './hooks/useValidateArguments.js';
 
-export default function App({min = 25, mode = 'work'}) {
+const WORK_MINUTES = 25;
+const BREAK_MINUTES = 5;
+
+export default function App({min = WORK_MINUTES, mode = 'work'}) {
+	const {validMinutes, validMode} = useValidateArguments(min, mode);
+
 	const [isStarted, setIsStarted] = useState(false);
-	const [minutes, setMinutes] = useState(min);
+	const [minutes, setMinutes] = useState(validMinutes);
 	const [seconds, setSeconds] = useState(0);
-	const [modeValue, setModeValue] = useState(mode);
+	const [modeValue, setModeValue] = useState(validMode);
 
 	const reset = () => {
-		setMinutes(min);
+		setMinutes(validMinutes);
+		setSeconds(0);
+		setIsStarted(false);
+	};
+
+	const toggleModes = () => {
+		if (modeValue === 'work') {
+			setModeValue('break');
+			setMinutes(BREAK_MINUTES); 
+		} else {
+			setModeValue('work');
+			setMinutes(validMinutes);
+		}
 		setSeconds(0);
 		setIsStarted(false);
 	};
@@ -21,6 +39,10 @@ export default function App({min = 25, mode = 'work'}) {
 
 		if (input === 'r') {
 			reset();
+		}
+
+		if (input === 'm') {
+			toggleModes();
 		}
 	});
 
@@ -37,12 +59,12 @@ export default function App({min = 25, mode = 'work'}) {
 			if (minutes === 0 && seconds === 0) {
 				if (modeValue === 'work') {
 					setModeValue('break');
-					setMinutes(5);
+					setMinutes(BREAK_MINUTES);
 					setSeconds(0);
 					setIsStarted(false);
 				} else {
 					setModeValue('work');
-					setMinutes(min);
+					setMinutes(validMinutes);
 					setSeconds(0);
 					setIsStarted(false);
 				}
@@ -86,6 +108,9 @@ export default function App({min = 25, mode = 'work'}) {
 			<Box flexDirection="column" alignItems="flex-start">
 				<Text color="gray" dimColor>
 					Press 's' to toggle start/stop.
+				</Text>
+				<Text color="gray" dimColor>
+					Press 'm' to toggle between modes.
 				</Text>
 				<Text color="gray" dimColor>
 					Press 'r' to reset.
