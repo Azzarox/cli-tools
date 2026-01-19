@@ -1,9 +1,5 @@
-import React, {useState} from 'react';
+import React, {useEffect, useState} from 'react';
 import {Box, Text, useInput} from 'ink';
-
-// type Props = {
-// 	name: string | undefined;
-// };
 
 type Todo = {
 	id: number;
@@ -12,6 +8,7 @@ type Todo = {
 };
 
 type Mode = 'view' | 'add';
+type FilterMode = 'all' | 'active' | 'completed';
 
 export default function App() {
 	const [todos, setTodos] = useState<Todo[]>([
@@ -21,12 +18,23 @@ export default function App() {
 	]);
 	const [selectedIndex, setSelectedIndex] = useState(0);
 	const [mode, setMode] = useState<Mode>('view');
+	const [filterMode, setFilterMode] = useState<FilterMode>('all');
 	const [inputText, setInputText] = useState<string>('');
 
+	const filteredTodos = (() => {
+		if (filterMode === 'all') return todos;
+		if (filterMode === 'active') return todos.filter(todo => !todo.completed);
+		if (filterMode === 'completed') return todos.filter(todo => todo.completed);
+		return todos;
+	})();
+
 	const updateTodo = () => {
+		const selectedTodo = filteredTodos[selectedIndex];
+		if (!selectedTodo) return;
+
 		setTodos(todos =>
 			todos.map((todo, index) => {
-				if (index === selectedIndex) {
+				if (todo.id === selectedTodo.id) {
 					return {...todo, completed: !todo.completed};
 				}
 
@@ -36,17 +44,17 @@ export default function App() {
 	};
 
 	const deleteTodo = () => {
-		const newTodos = todos.filter((_, index) => index !== selectedIndex);
-		setTodos(newTodos);
-		setSelectedIndex(prev => Math.min(prev, newTodos.length - 1));
+		const selectedTodo = filteredTodos[selectedIndex];
+		if (!selectedTodo) return;
+
+		setTodos(todos => todos.filter(todo => todo.id !== selectedTodo.id));
+		setSelectedIndex(prev => Math.max(0, prev - 1));
 	};
 
 	const addTodo = () => {
-		const id = todos.length > 0 ? Math.max(...todos.map(t => t.id)) + 1 : 1;
-
 		setTodos(todos => {
 			return inputText
-				? [...todos, {id, completed: false, text: inputText}]
+				? [...todos, {id: Date.now(), completed: false, text: inputText}]
 				: [...todos];
 		});
 
@@ -58,13 +66,13 @@ export default function App() {
 		if (mode === 'view') {
 			if (key.upArrow) {
 				setSelectedIndex(index =>
-					Math.max(0, Math.min(index - 1, todos.length - 1)),
+					Math.max(0, Math.min(index - 1, filteredTodos.length - 1)),
 				);
 			}
 
 			if (key.downArrow) {
 				setSelectedIndex(index =>
-					Math.max(0, Math.min(index + 1, todos.length - 1)),
+					Math.max(0, Math.min(index + 1, filteredTodos.length - 1)),
 				);
 			}
 
@@ -78,6 +86,14 @@ export default function App() {
 
 			if (input === 'a') {
 				setMode('add');
+			}
+
+			if (input === 'f') {
+				setFilterMode(current => {
+					if (current === 'all') return 'active';
+					if (current === 'active') return 'completed';
+					return 'all';
+				});
 			}
 		} else if (mode === 'add') {
 			if (input === 'v') {
@@ -97,26 +113,34 @@ export default function App() {
 		}
 	});
 
+	useEffect(() => {
+		setSelectedIndex(0);
+	}, [filterMode]);
+
 	return (
 		<>
 			<Box flexDirection="column">
 				<Text>My Todos: </Text>
-				{todos.map((todo, index) => (
-					<Text
-						key={todo.id}
-						color={
-							index === selectedIndex
-								? mode === 'view'
-									? 'green'
-									: 'blue'
-								: 'grey'
-						}
-						dimColor
-					>
-						{index === selectedIndex ? '> ' : '  '}
-						{todo.completed ? '[X]' : '[]'} {todo.text}
-					</Text>
-				))}
+				{filteredTodos.length ? (
+					filteredTodos.map((todo, index) => (
+						<Text
+							key={todo.id}
+							color={
+								index === selectedIndex
+									? mode === 'view'
+										? 'green'
+										: 'blue'
+									: 'grey'
+							}
+							dimColor
+						>
+							{index === selectedIndex ? '> ' : '  '}
+							{todo.completed ? '[X]' : '[]'} {todo.text}
+						</Text>
+					))
+				) : (
+					<Text>No {filterMode === 'all' ? '' : filterMode.toLowerCase()} todos!</Text>
+				)}
 			</Box>
 			{mode === 'add' && (
 				<Box marginTop={1}>
@@ -126,11 +150,26 @@ export default function App() {
 					</Text>
 				</Box>
 			)}
-			<Box marginTop={1}>
+			<Box marginTop={1} flexDirection="column" gap={1}>
 				<Text>
 					Mode:{' '}
 					<Text color={mode === 'view' ? 'green' : 'blue'} dimColor>
 						{mode.toUpperCase()}
+					</Text>
+				</Text>
+				<Text>
+					Filter Mode:{' '}
+					<Text
+						color={
+							filterMode === 'all'
+								? 'grey'
+								: filterMode === 'active'
+								? 'blue'
+								: 'green'
+						}
+						dimColor
+					>
+						{filterMode.toUpperCase()}
 					</Text>
 				</Text>
 			</Box>
@@ -143,6 +182,10 @@ export default function App() {
 				</Text>
 				<Text color={'grey'} dimColor>
 					Press 'v' to switch to 'View' mode.
+				</Text>
+				<Text color={'grey'} dimColor>
+					Press 'f' to switch to between the filter modes - 'All', 'Active',
+					'Completed'.
 				</Text>
 			</Box>
 		</>
