@@ -22,12 +22,16 @@ export default function App() {
 		setTodos(todos =>
 			todos.map((todo, index) => {
 				if (index === selectedIndex) {
-					return {...todo, completed: !todo.completed}
+					return {...todo, completed: !todo.completed};
 				}
 
 				return todo;
 			}),
 		);
+	};
+
+	const deleteTodo = () => {
+		setTodos(todos => todos.filter((_, index) => index !== selectedIndex));
 	};
 
 	const [selectedIndex, setSelectedIndex] = useState(0);
@@ -48,21 +52,32 @@ export default function App() {
 		if (key.return) {
 			updateTodo();
 		}
+
+		if (input === 'd') {
+			deleteTodo();
+		}
 	});
 
 	return (
-		<Box flexDirection="column">
-			<Text>My Todos: </Text>
-			{todos.map((todo, index) => (
-				<Text
-					key={todo.id}
-					color={index === selectedIndex ? 'green' : 'gray'}
-					dimColor
-				>
-					{index === selectedIndex ? '> ' : '  '}
-					{todo.completed ? '[X]' : '[]'} {todo.text}
+		<>
+			<Box flexDirection="column">
+				<Text>My Todos: </Text>
+				{todos.map((todo, index) => (
+					<Text
+						key={todo.id}
+						color={index === selectedIndex ? 'green' : 'gray'}
+						dimColor
+					>
+						{index === selectedIndex ? '> ' : '  '}
+						{todo.completed ? '[X]' : '[]'} {todo.text}
+					</Text>
+				))}
+			</Box>
+			<Box flexDirection="column" marginTop={1}>
+				<Text color={'grey'} dimColor>
+					Press 'd' to delete selected todo.
 				</Text>
-			))}
-		</Box>
+			</Box>
+		</>
 	);
 }
