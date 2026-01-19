@@ -1,62 +1,43 @@
 import React, {useEffect, useState} from 'react';
 import {Box, Text, useInput} from 'ink';
+import {useTodos} from './hooks/useTodos.js';
+import {useFilter} from './hooks/useFilter.js';
+import {useKeyboardNavigation} from './hooks/useKeyboardNavigation.js';
+import TodoCard from './components/TodoCard.js';
+import TodoInput from './components/TodoInput.js';
+import ModeStatus from './components/ModeStatus.js';
+import Instructions from './components/Instructions.js';
 
-type Todo = {
-	id: number;
-	text: string;
-	completed: boolean;
-};
-
-type Mode = 'view' | 'add';
-type FilterMode = 'all' | 'active' | 'completed';
+export type Mode = 'view' | 'add';
 
 export default function App() {
-	const [todos, setTodos] = useState<Todo[]>([
-		{id: 1, text: 'Learn React Ink', completed: false},
-		{id: 2, text: 'Build todo CLI', completed: true},
-		{id: 3, text: 'Add keyboard navigation', completed: false},
-	]);
-	const [selectedIndex, setSelectedIndex] = useState(0);
+	const {todos, updateTodo, addTodo, deleteTodo} = useTodos();
+
 	const [mode, setMode] = useState<Mode>('view');
-	const [filterMode, setFilterMode] = useState<FilterMode>('all');
 	const [inputText, setInputText] = useState<string>('');
+	const {filterMode, filteredTodos, cycleFilter} = useFilter(todos);
+	const {selectedIndex, moveUp, moveDown, resetSelectedIndex} =
+		useKeyboardNavigation(filteredTodos);
 
-	const filteredTodos = (() => {
-		if (filterMode === 'all') return todos;
-		if (filterMode === 'active') return todos.filter(todo => !todo.completed);
-		if (filterMode === 'completed') return todos.filter(todo => todo.completed);
-		return todos;
-	})();
-
-	const updateTodo = () => {
+	const handleUpdateTodo = () => {
 		const selectedTodo = filteredTodos[selectedIndex];
 		if (!selectedTodo) return;
 
-		setTodos(todos =>
-			todos.map((todo, index) => {
-				if (todo.id === selectedTodo.id) {
-					return {...todo, completed: !todo.completed};
-				}
-
-				return todo;
-			}),
-		);
+		updateTodo(selectedTodo.id);
 	};
 
-	const deleteTodo = () => {
+	const handleDeleteTodo = () => {
 		const selectedTodo = filteredTodos[selectedIndex];
 		if (!selectedTodo) return;
 
-		setTodos(todos => todos.filter(todo => todo.id !== selectedTodo.id));
-		setSelectedIndex(prev => Math.max(0, prev - 1));
+		deleteTodo(selectedTodo.id);
+		moveUp();
 	};
 
-	const addTodo = () => {
-		setTodos(todos => {
-			return inputText
-				? [...todos, {id: Date.now(), completed: false, text: inputText}]
-				: [...todos];
-		});
+	const handleAddTodo = () => {
+		if (!inputText) return;
+
+		addTodo(inputText);
 
 		setInputText('');
 		setMode('view');
@@ -65,23 +46,19 @@ export default function App() {
 	useInput((input, key) => {
 		if (mode === 'view') {
 			if (key.upArrow) {
-				setSelectedIndex(index =>
-					Math.max(0, Math.min(index - 1, filteredTodos.length - 1)),
-				);
+				moveUp();
 			}
 
 			if (key.downArrow) {
-				setSelectedIndex(index =>
-					Math.max(0, Math.min(index + 1, filteredTodos.length - 1)),
-				);
+				moveDown();
 			}
 
 			if (key.return) {
-				updateTodo();
+				handleUpdateTodo();
 			}
 
 			if (input === 'd') {
-				deleteTodo();
+				handleDeleteTodo();
 			}
 
 			if (input === 'a') {
@@ -89,11 +66,7 @@ export default function App() {
 			}
 
 			if (input === 'f') {
-				setFilterMode(current => {
-					if (current === 'all') return 'active';
-					if (current === 'active') return 'completed';
-					return 'all';
-				});
+				cycleFilter();
 			}
 		} else if (mode === 'add') {
 			if (input === 'v') {
@@ -101,7 +74,7 @@ export default function App() {
 			}
 
 			if (key.return) {
-				addTodo();
+				handleAddTodo();
 			} else if (key.escape) {
 				setMode('view');
 				setInputText('');
@@ -114,80 +87,38 @@ export default function App() {
 	});
 
 	useEffect(() => {
-		setSelectedIndex(0);
+		resetSelectedIndex();
 	}, [filterMode]);
 
 	return (
-		<>
-			<Box flexDirection="column">
-				<Text>My Todos: </Text>
-				{filteredTodos.length ? (
-					filteredTodos.map((todo, index) => (
-						<Text
-							key={todo.id}
-							color={
-								index === selectedIndex
-									? mode === 'view'
-										? 'green'
-										: 'blue'
-									: 'grey'
-							}
-							dimColor
-						>
-							{index === selectedIndex ? '> ' : '  '}
-							{todo.completed ? '[X]' : '[]'} {todo.text}
-						</Text>
-					))
-				) : (
-					<Text>No {filterMode === 'all' ? '' : filterMode.toLowerCase()} todos!</Text>
-				)}
-			</Box>
-			{mode === 'add' && (
-				<Box marginTop={1}>
-					<Text>New todo: {inputText}</Text>
-					<Text color="blue" dimColor>
-						█
-					</Text>
-				</Box>
+		<Box flexDirection="column" paddingX={1} borderColor='green' borderStyle='round'>
+			<Box paddingBottom={1}><Text color="red" dimColor underline bold>My Todos:</Text></Box>
+			{filteredTodos.length ? (
+				filteredTodos.map((todo, index) => (
+					<TodoCard
+						todo={todo}
+						isSelected={index === selectedIndex}
+						mode={mode}
+						key={todo.id}
+					/>
+				))
+			) : (
+				<Text>
+					No {filterMode === 'all' ? '' : filterMode.toLowerCase()} todos!
+				</Text>
 			)}
-			<Box marginTop={1} flexDirection="column" gap={1}>
-				<Text>
-					Mode:{' '}
-					<Text color={mode === 'view' ? 'green' : 'blue'} dimColor>
-						{mode.toUpperCase()}
-					</Text>
-				</Text>
-				<Text>
-					Filter Mode:{' '}
-					<Text
-						color={
-							filterMode === 'all'
-								? 'grey'
-								: filterMode === 'active'
-								? 'blue'
-								: 'green'
-						}
-						dimColor
-					>
-						{filterMode.toUpperCase()}
-					</Text>
-				</Text>
-			</Box>
-			<Box flexDirection="column" marginTop={1}>
-				<Text color={'grey'} dimColor>
-					Press 'd' to delete selected todo.
-				</Text>
-				<Text color={'grey'} dimColor>
-					Press 'a' to switch to 'Add' mode.
-				</Text>
-				<Text color={'grey'} dimColor>
-					Press 'v' to switch to 'View' mode.
-				</Text>
-				<Text color={'grey'} dimColor>
-					Press 'f' to switch to between the filter modes - 'All', 'Active',
-					'Completed'.
-				</Text>
-			</Box>
-		</>
+			{mode === 'add' && <TodoInput inputText={inputText} />}
+			<ModeStatus mode={mode} filterMode={filterMode} />
+
+			<Instructions>
+				<Instructions.Text keyPress="d" description="Delete selected todo" />
+				<Instructions.Text keyPress="a" description="Switch to Add mode" />
+				<Instructions.Text keyPress="v" description="Switch to View mode" />
+				<Instructions.Text
+					keyPress="f"
+					description="Switch between filter modes"
+				/>
+			</Instructions>
+		</Box>
 	);
 }
