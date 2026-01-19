@@ -17,6 +17,7 @@ export default function App() {
 		{id: 2, text: 'Build todo CLI', completed: true},
 		{id: 3, text: 'Add keyboard navigation', completed: false},
 	]);
+	const [selectedIndex, setSelectedIndex] = useState(0);
 
 	const updateTodo = () => {
 		setTodos(todos =>
@@ -31,10 +32,10 @@ export default function App() {
 	};
 
 	const deleteTodo = () => {
-		setTodos(todos => todos.filter((_, index) => index !== selectedIndex));
+		const newTodos = todos.filter((_, index) => index !== selectedIndex);
+		setTodos(newTodos);
+		setSelectedIndex(prev => Math.min(prev, newTodos.length - 1));
 	};
-
-	const [selectedIndex, setSelectedIndex] = useState(0);
 
 	useInput((input, key) => {
 		if (key.upArrow) {
