@@ -18,6 +18,18 @@ export default function App() {
 		{id: 3, text: 'Add keyboard navigation', completed: false},
 	]);
 
+	const updateTodo = () => {
+		setTodos(todos =>
+			todos.map((todo, index) => {
+				if (index === selectedIndex) {
+					return {...todo, completed: !todo.completed}
+				}
+
+				return todo;
+			}),
+		);
+	};
+
 	const [selectedIndex, setSelectedIndex] = useState(0);
 
 	useInput((input, key) => {
@@ -31,6 +43,10 @@ export default function App() {
 			setSelectedIndex(index =>
 				Math.max(0, Math.min(index + 1, todos.length - 1)),
 			);
+		}
+
+		if (key.return) {
+			updateTodo();
 		}
 	});
 
