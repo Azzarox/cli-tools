@@ -1,8 +1,9 @@
-import React, {useState} from 'react';
+import React, {useEffect, useState} from 'react';
 import {Box, Text, useInput} from 'ink';
 import {
 	generatePassphrase,
 	Separator,
+	SEPARATORS,
 	WordCount,
 } from './utils/generatePassphrase.js';
 
@@ -12,6 +13,22 @@ export default function App() {
 	const [passphrase, setPassphrase] = useState<string>(
 		generatePassphrase(wordCount, separator),
 	);
+
+	const cycleSeparator = () => {
+		setSeparator(current => {
+			const currentIndex = SEPARATORS.indexOf(current);
+			const nextIndex = (currentIndex + 1) % SEPARATORS.length;
+			const nextSeparator = SEPARATORS[nextIndex];
+			if (!nextSeparator) {
+				return SEPARATORS[0];
+			}
+			return nextSeparator;
+		});
+	};
+
+	useEffect(() => {
+		setPassphrase(generatePassphrase(wordCount, separator));
+	}, [wordCount, separator]);
 
 	useInput((input, key) => {
 		if (input === 'r') {
@@ -29,6 +46,10 @@ export default function App() {
 				currentWordCount => Math.max(3, currentWordCount - 1) as WordCount,
 			);
 		}
+
+		if (input === 's') {
+			cycleSeparator();
+		}
 	});
 
 	return (
@@ -43,8 +64,10 @@ export default function App() {
 				Passphrase Generator
 			</Text>
 			<Box flexDirection="column" rowGap={1}>
-				<Text underline color='#12ddf4' dimColor>Options:</Text>
-				<Box flexDirection='column'>
+				<Text underline color="#12ddf4" dimColor>
+					Options:
+				</Text>
+				<Box flexDirection="column">
 					<Text>
 						Word Count:{' '}
 						<Text underline bold dimColor color={'yellowBright'}>
@@ -75,6 +98,9 @@ export default function App() {
 				</Text>
 				<Text color={'grey'} dimColor>
 					Press 'up' or 'down' arrows to change passphrase length.
+				</Text>
+				<Text color={'grey'} dimColor>
+					Press 's' to cycle through separators.
 				</Text>
 			</Box>
 		</Box>
