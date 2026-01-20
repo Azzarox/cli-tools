@@ -4,8 +4,8 @@ type WordCount = 3 | 4 | 5 | 6 | 7 | 8 | 9;
 type Separator = '-' | '.' | '_' | '!' | '?' | 's';
 
 export const generatePassphrase = (
-	wordCount: WordCount,
-	separator: Separator,
+	wordCount: WordCount = 4,
+	separator: Separator = '-',
 ) => {
 	const words = getWords();
 	const selectedWords = Array.from({length: wordCount}, () => {
