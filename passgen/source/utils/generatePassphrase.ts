@@ -1,0 +1,17 @@
+import {getWords} from './getWords.js';
+
+type WordCount = 3 | 4 | 5 | 6 | 7 | 8 | 9;
+type Separator = '-' | '.' | '_' | '!' | '?' | 's';
+
+export const generatePassphrase = (
+	wordCount: WordCount,
+	separator: Separator,
+) => {
+	const words = getWords();
+	const selectedWords = Array.from({length: wordCount}, () => {
+		const randomIndex = Math.floor(Math.random() * words.length);
+        return words[randomIndex];
+	});
+
+    return selectedWords.join(separator);
+};
