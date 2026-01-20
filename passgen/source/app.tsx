@@ -1,14 +1,16 @@
 import React from 'react';
-import {Box, Text, Newline} from 'ink';
+import {Box, Newline} from 'ink';
 
 import {usePassphraseOptions} from './hooks/usePassphraseOptions.js';
 import {usePassphrase} from './hooks/usePassphrase.js';
 import {useClipboard} from './hooks/useClipboard.js';
 import {useInputControls} from './hooks/useInputControls.js';
 
-import {Toggle} from './components/Toggle.js';
-import {OptionRow} from './components/OptionRow.js';
-import {colors} from './theme.js';
+import {Header} from './components/Header.js';
+import {Divider} from './components/Divider.js';
+import {Options} from './components/Options.js';
+import {Passphrase} from './components/Passphrase.js';
+import {Keybinds} from './components/Keybinds.js';
 
 export default function App() {
 	const {
@@ -48,55 +50,23 @@ export default function App() {
 			paddingX={2}
 			paddingY={1}
 			borderStyle="round"
-			borderColor={'yellowBright'}
+			borderColor="yellowBright"
 			alignItems="center"
 		>
-			<Text bold color={colors.cyan}>
-				PASSPHRASE GENERATOR
-			</Text>
+			<Header title="PASSPHRASE GENERATOR" />
 			<Newline />
-			<Box flexDirection="column" alignItems="flex-start">
-				<OptionRow label="Words">
-					<Text color="white" bold>
-						{wordCount}
-					</Text>
-					<Text> </Text>
-					<Text color={colors.yellow}>↑↓</Text>
-				</OptionRow>
-				<OptionRow label="Separator">
-					<Text color="white" bold>
-						{separator === ' ' ? 'space' : separator}
-					</Text>
-					<Text> </Text>
-					<Text color={colors.yellow}>s</Text>
-				</OptionRow>
-				<OptionRow label="Capitalize">
-					<Toggle enabled={capitalize} />
-					<Text> </Text>
-					<Text color={colors.yellow}>C</Text>
-				</OptionRow>
-				<OptionRow label="Numbers">
-					<Toggle enabled={numbers} />
-					<Text> </Text>
-					<Text color={colors.yellow}>N</Text>
-				</OptionRow>
-			</Box>
+			<Options
+				wordCount={wordCount}
+				separator={separator}
+				capitalize={capitalize}
+				numbers={numbers}
+			/>
 			<Newline />
-			<Text color={colors.yellow} bold>
-				{passphrase}
-			</Text>
+			<Divider />
 			<Newline />
-			{copied ? (
-				<Text color={colors.green}>Copied!</Text>
-			) : (
-				<Text>
-					<Text color={colors.gray}>[</Text>
-					<Text color={colors.yellow}>r</Text>
-					<Text color={colors.gray}>] regenerate [</Text>
-					<Text color={colors.yellow}>c</Text>
-					<Text color={colors.gray}>] copy</Text>
-				</Text>
-			)}
+			<Passphrase value={passphrase} />
+			<Newline />
+			<Keybinds copied={copied} />
 		</Box>
 	);
 }
