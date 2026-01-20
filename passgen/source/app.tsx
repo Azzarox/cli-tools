@@ -1,80 +1,40 @@
-import React, {useEffect, useState} from 'react';
-import {Box, Newline, Text, useInput} from 'ink';
-import {
-	generatePassphrase,
-	Separator,
-	SEPARATORS,
-	WordCount,
-} from './utils/generatePassphrase.js';
-import clipboard from 'clipboardy';
+import React from 'react';
+import {Box, Newline, Text} from 'ink';
+
+import {usePassphraseOptions} from './hooks/usePassphraseOptions.js';
+import {usePassphrase} from './hooks/usePassphrase.js';
+import {useClipboard} from './hooks/useClipboard.js';
+import {useInputControls} from './hooks/useInputControls.js';
 
 export default function App() {
-	const [wordCount, setWordCount] = useState<WordCount>(4);
-	const [separator, setSeparator] = useState<Separator>('-');
-	const [capitalize, setCapitalize] = useState<boolean>(false);
-	const [numbers, setNumbers] = useState<boolean>(false);
-	const [passphrase, setPassphrase] = useState<string>(
-		generatePassphrase(wordCount, separator, capitalize, numbers),
-	);
+	const {
+		wordCount,
+		separator,
+		capitalize,
+		numbers,
+		toggleCapitalization,
+		toggleNumbers,
+		changeSeparator,
+		changeWordCount,
+	} = usePassphraseOptions();
 
-	const [copied, setCopied] = useState(false);
+	const {passphrase, regeneratePassphrase} = usePassphrase({
+		wordCount,
+		separator,
+		capitalize,
+		numbers,
+	});
 
-	useEffect(() => {
-		if (!copied) return;
+	const {copy, copied} = useClipboard();
 
-		const timer = setTimeout(() => setCopied(false), 5000);
-		return () => clearTimeout(timer);
-	}, [copied]);
-
-	const cycleSeparator = () => {
-		setSeparator(current => {
-			const currentIndex = SEPARATORS.indexOf(current);
-			const nextIndex = (currentIndex + 1) % SEPARATORS.length;
-			const nextSeparator = SEPARATORS[nextIndex];
-			if (!nextSeparator) {
-				return SEPARATORS[0];
-			}
-			return nextSeparator;
-		});
-	};
-
-	useEffect(() => {
-		setPassphrase(generatePassphrase(wordCount, separator, capitalize, numbers));
-	}, [wordCount, separator, capitalize, numbers]);
-
-	useInput((input, key) => {
-		if (input === 'r') {
-			setPassphrase(generatePassphrase(wordCount, separator, capitalize, numbers));
-		}
-
-		if (key.upArrow) {
-			setWordCount(
-				currentWordCount => Math.min(9, currentWordCount + 1) as WordCount,
-			);
-		}
-
-		if (key.downArrow) {
-			setWordCount(
-				currentWordCount => Math.max(3, currentWordCount - 1) as WordCount,
-			);
-		}
-
-		if (input === 's') {
-			cycleSeparator();
-		}
-
-		if (input === 'c') {
-			clipboard.write(passphrase);
-			setCopied(true);
-		}
-
-		if (input.toLowerCase() === 'c' && key.shift) {
-			setCapitalize(current => !current);
-		}
-
-		if (input.toLowerCase() === 'n' && key.shift) {
-			setNumbers(current => !current);
-		}
+	useInputControls({
+		passphrase,
+		regeneratePassphrase,
+		changeWordCount,
+		changeSeparator,
+		toggleCapitalization,
+		toggleNumbers,
+		copy,
 	});
 
 	return (
