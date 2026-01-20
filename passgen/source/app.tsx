@@ -12,8 +12,9 @@ export default function App() {
 	const [wordCount, setWordCount] = useState<WordCount>(4);
 	const [separator, setSeparator] = useState<Separator>('-');
 	const [capitalize, setCapitalize] = useState<boolean>(false);
+	const [numbers, setNumbers] = useState<boolean>(false);
 	const [passphrase, setPassphrase] = useState<string>(
-		generatePassphrase(wordCount, separator, capitalize),
+		generatePassphrase(wordCount, separator, capitalize, numbers),
 	);
 
 	const [copied, setCopied] = useState(false);
@@ -38,12 +39,12 @@ export default function App() {
 	};
 
 	useEffect(() => {
-		setPassphrase(generatePassphrase(wordCount, separator, capitalize));
-	}, [wordCount, separator, capitalize]);
+		setPassphrase(generatePassphrase(wordCount, separator, capitalize, numbers));
+	}, [wordCount, separator, capitalize, numbers]);
 
 	useInput((input, key) => {
 		if (input === 'r') {
-			setPassphrase(generatePassphrase(wordCount, separator, capitalize));
+			setPassphrase(generatePassphrase(wordCount, separator, capitalize, numbers));
 		}
 
 		if (key.upArrow) {
@@ -69,6 +70,10 @@ export default function App() {
 
 		if (input.toLowerCase() === 'c' && key.shift) {
 			setCapitalize(current => !current);
+		}
+
+		if (input.toLowerCase() === 'n' && key.shift) {
+			setNumbers(current => !current);
 		}
 	});
 
@@ -106,6 +111,12 @@ export default function App() {
 							{capitalize ? 'true' : 'false'}
 						</Text>
 					</Text>
+					<Text>
+						Numbers:{' '}
+						<Text underline bold dimColor color={'yellowBright'}>
+							{numbers ? 'true' : 'false'}
+						</Text>
+					</Text>
 				</Box>
 			</Box>
 			<Text>
@@ -134,13 +145,16 @@ export default function App() {
 					Press 'up' or 'down' arrows to change passphrase length.
 				</Text>
 				<Text color={'grey'} dimColor>
-					Press 's' to cycle through separators.
-				</Text>
-				<Text color={'grey'} dimColor>
 					Press 'r' to regenerate passphrase.
 				</Text>
 				<Text color={'grey'} dimColor>
-					Press 'Shift + C' to capitalize passphrase.
+					Press 's' to cycle through separators.
+				</Text>
+				<Text color={'grey'} dimColor>
+					Press 'Shift + C' to toggle capitalization of passphrase.
+				</Text>
+				<Text color={'grey'} dimColor>
+					Press 'Shift + N' to toggle numbers to passphrase.
 				</Text>
 			</Box>
 		</Box>

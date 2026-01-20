@@ -16,6 +16,7 @@ export const generatePassphrase = (
 	wordCount: WordCount = 4,
 	separator: Separator = '-',
 	capitalize: boolean = false,
+    numbers: boolean = false,
 ) => {
 	const words = getWords();
 
@@ -27,6 +28,12 @@ export const generatePassphrase = (
 	if (capitalize) {
 		selectedWords = selectedWords.map(word => capitalizeFn(word));
 	}
+
+    if(numbers) {
+        const randomWordIndex = Math.floor(Math.random() * selectedWords.length);
+        const randomNumber = Math.floor(Math.random() * 10);
+        selectedWords[randomWordIndex] = selectedWords[randomWordIndex]! + randomNumber;
+    }
 
 	return selectedWords.join(separator);
 };
