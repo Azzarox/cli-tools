@@ -1,11 +1,12 @@
 import React, {useEffect, useState} from 'react';
-import {Box, Text, useInput} from 'ink';
+import {Box, Newline, Text, useInput} from 'ink';
 import {
 	generatePassphrase,
 	Separator,
 	SEPARATORS,
 	WordCount,
 } from './utils/generatePassphrase.js';
+import clipboard from 'clipboardy';
 
 export default function App() {
 	const [wordCount, setWordCount] = useState<WordCount>(4);
@@ -13,6 +14,14 @@ export default function App() {
 	const [passphrase, setPassphrase] = useState<string>(
 		generatePassphrase(wordCount, separator),
 	);
+	const [copied, setCopied] = useState(false);
+
+	useEffect(() => {
+		if (!copied) return;
+
+		const timer = setTimeout(() => setCopied(false), 5000);
+		return () => clearTimeout(timer);
+	}, [copied]);
 
 	const cycleSeparator = () => {
 		setSeparator(current => {
@@ -50,6 +59,11 @@ export default function App() {
 		if (input === 's') {
 			cycleSeparator();
 		}
+
+		if (input === 'c') {
+			clipboard.write(passphrase);
+			setCopied(true);
+		}
 	});
 
 	return (
@@ -82,11 +96,22 @@ export default function App() {
 					</Text>
 				</Box>
 			</Box>
-
 			<Text>
 				Your generated passphrase:{' '}
 				<Text underline bold dimColor color={'yellowBright'}>
 					{passphrase}
+				</Text>
+				<Newline />
+				{copied && (
+					<>
+						<Text color={'green'} bold>
+							✓ Copied to clipboard
+						</Text>
+					</>
+				)}
+				<Newline />
+				<Text color={'grey'} dimColor>
+					Press 'c' to copy to clipboard.
 				</Text>
 			</Text>
 			<Text color="#12ddf4" underline dimColor>
@@ -94,13 +119,13 @@ export default function App() {
 			</Text>
 			<Box flexDirection="column">
 				<Text color={'grey'} dimColor>
-					Press 'r' to regenerate passphrase.
-				</Text>
-				<Text color={'grey'} dimColor>
 					Press 'up' or 'down' arrows to change passphrase length.
 				</Text>
 				<Text color={'grey'} dimColor>
 					Press 's' to cycle through separators.
+				</Text>
+				<Text color={'grey'} dimColor>
+					Press 'r' to regenerate passphrase.
 				</Text>
 			</Box>
 		</Box>
