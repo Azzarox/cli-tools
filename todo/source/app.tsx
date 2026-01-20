@@ -90,35 +90,68 @@ export default function App() {
 		resetSelectedIndex();
 	}, [filterMode]);
 
-	return (
-		<Box flexDirection="column" paddingX={1} borderColor='green' borderStyle='round'>
-			<Box paddingBottom={1}><Text color="red" dimColor underline bold>My Todos:</Text></Box>
-			{filteredTodos.length ? (
-				filteredTodos.map((todo, index) => (
-					<TodoCard
-						todo={todo}
-						isSelected={index === selectedIndex}
-						mode={mode}
-						key={todo.id}
-					/>
-				))
-			) : (
-				<Text>
-					No {filterMode === 'all' ? '' : filterMode.toLowerCase()} todos!
-				</Text>
-			)}
-			{mode === 'add' && <TodoInput inputText={inputText} />}
-			<ModeStatus mode={mode} filterMode={filterMode} />
+	const completedCount = todos.filter(t => t.completed).length;
 
-			<Instructions>
-				<Instructions.Text keyPress="d" description="Delete selected todo" />
-				<Instructions.Text keyPress="a" description="Switch to Add mode" />
-				<Instructions.Text keyPress="v" description="Switch to View mode" />
-				<Instructions.Text
-					keyPress="f"
-					description="Switch between filter modes"
+	return (
+		<Box
+			flexDirection="column"
+			paddingX={1}
+			paddingY={1}
+			borderColor="cyan"
+			borderStyle="round"
+		>
+			<Box marginBottom={1}>
+				<Text color="cyan" bold>
+					☑ TODO
+				</Text>
+			</Box>
+
+			<Box flexDirection="column">
+				{filteredTodos.length ? (
+					filteredTodos.map((todo, index) => (
+						<TodoCard
+							todo={todo}
+							isSelected={index === selectedIndex}
+							mode={mode}
+							key={todo.id}
+						/>
+					))
+				) : (
+					<Text color="gray" dimColor>
+						No {filterMode === 'all' ? '' : filterMode} todos
+					</Text>
+				)}
+			</Box>
+
+			{mode === 'add' && <TodoInput inputText={inputText} />}
+
+			<Box
+				marginTop={1}
+				borderStyle="single"
+				borderTop
+				borderBottom={false}
+				borderLeft={false}
+				borderRight={false}
+				borderColor="gray"
+				paddingTop={1}
+				flexDirection="column"
+			>
+				<ModeStatus
+					mode={mode}
+					filterMode={filterMode}
+					todoCount={todos.length}
+					completedCount={completedCount}
 				/>
-			</Instructions>
+
+				<Instructions>
+					<Instructions.Text keyPress="↑↓" description="navigate" />
+					<Instructions.Text keyPress="⏎" description="toggle" />
+					<Instructions.Text keyPress="a" description="add" />
+					<Instructions.Text keyPress="d" description="delete" />
+					<Instructions.Text keyPress="f" description="filter" />
+					<Instructions.Text keyPress="esc" description="cancel" />
+				</Instructions>
+			</Box>
 		</Box>
 	);
 }

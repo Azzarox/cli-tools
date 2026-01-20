@@ -1,16 +1,19 @@
 import React from 'react';
 import {Box, Text} from 'ink';
-import {Todo} from '../hooks/useTodos.js';
 
 type Props = {
 	inputText: string;
 };
+
 const TodoInput = ({inputText}: Props) => {
 	return (
 		<Box marginTop={1}>
-			<Text>New todo: {inputText}</Text>
-			<Text color="blue" dimColor>
-				█
+			<Text color="magenta" bold>
+				+{' '}
+			</Text>
+			<Text color="white">{inputText}</Text>
+			<Text color="magenta" bold>
+				▌
 			</Text>
 		</Box>
 	);

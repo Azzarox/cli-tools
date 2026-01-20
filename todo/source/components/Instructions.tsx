@@ -12,7 +12,7 @@ type InstructionsProps = {
 
 function Instructions({children}: InstructionsProps) {
 	return (
-		<Box flexDirection="column" marginTop={1}>
+		<Box marginTop={1} flexWrap="wrap" columnGap={2}>
 			{children}
 		</Box>
 	);
@@ -20,8 +20,11 @@ function Instructions({children}: InstructionsProps) {
 
 const InstructionsCard = ({keyPress, description}: InstructionCardProps) => {
 	return (
-		<Text color="grey" dimColor>
-			Press <Text color={'whiteBright'} dimColor>'{keyPress}'</Text> to {description}.
+		<Text dimColor>
+			<Text color="cyan" bold>
+				{keyPress}
+			</Text>
+			<Text color="gray"> {description}</Text>
 		</Text>
 	);
 };
