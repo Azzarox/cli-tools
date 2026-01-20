@@ -6,15 +6,27 @@ export const SEPARATORS = ['-', '.', '_', '!', '?', ' '] as const;
 
 export type Separator = (typeof SEPARATORS)[number];
 
+const capitalizeFn = (word: string): string => {
+	if (word.length === 0) return word;
+	const firstChar = word.charAt(0);
+	return firstChar.toUpperCase() + word.slice(1).toLowerCase();
+};
+
 export const generatePassphrase = (
 	wordCount: WordCount = 4,
 	separator: Separator = '-',
+	capitalize: boolean = false,
 ) => {
 	const words = getWords();
-	const selectedWords = Array.from({length: wordCount}, () => {
+
+	let selectedWords = Array.from({length: wordCount}, () => {
 		const randomIndex = Math.floor(Math.random() * words.length);
-		return words[randomIndex];
+		return words[randomIndex]! 
 	});
+
+	if (capitalize) {
+		selectedWords = selectedWords.map(word => capitalizeFn(word));
+	}
 
 	return selectedWords.join(separator);
 };

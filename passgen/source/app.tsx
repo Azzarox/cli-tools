@@ -11,9 +11,11 @@ import clipboard from 'clipboardy';
 export default function App() {
 	const [wordCount, setWordCount] = useState<WordCount>(4);
 	const [separator, setSeparator] = useState<Separator>('-');
+	const [capitalize, setCapitalize] = useState<boolean>(false);
 	const [passphrase, setPassphrase] = useState<string>(
-		generatePassphrase(wordCount, separator),
+		generatePassphrase(wordCount, separator, capitalize),
 	);
+
 	const [copied, setCopied] = useState(false);
 
 	useEffect(() => {
@@ -36,12 +38,12 @@ export default function App() {
 	};
 
 	useEffect(() => {
-		setPassphrase(generatePassphrase(wordCount, separator));
-	}, [wordCount, separator]);
+		setPassphrase(generatePassphrase(wordCount, separator, capitalize));
+	}, [wordCount, separator, capitalize]);
 
 	useInput((input, key) => {
 		if (input === 'r') {
-			setPassphrase(generatePassphrase(wordCount, separator));
+			setPassphrase(generatePassphrase(wordCount, separator, capitalize));
 		}
 
 		if (key.upArrow) {
@@ -63,6 +65,10 @@ export default function App() {
 		if (input === 'c') {
 			clipboard.write(passphrase);
 			setCopied(true);
+		}
+
+		if (input.toLowerCase() === 'c' && key.shift) {
+			setCapitalize(current => !current);
 		}
 	});
 
@@ -92,6 +98,12 @@ export default function App() {
 						Separator:{' '}
 						<Text underline bold dimColor color={'yellowBright'}>
 							{separator}
+						</Text>
+					</Text>
+					<Text>
+						Capitalize:{' '}
+						<Text underline bold dimColor color={'yellowBright'}>
+							{capitalize ? 'true' : 'false'}
 						</Text>
 					</Text>
 				</Box>
@@ -126,6 +138,9 @@ export default function App() {
 				</Text>
 				<Text color={'grey'} dimColor>
 					Press 'r' to regenerate passphrase.
+				</Text>
+				<Text color={'grey'} dimColor>
+					Press 'Shift + C' to capitalize passphrase.
 				</Text>
 			</Box>
 		</Box>
