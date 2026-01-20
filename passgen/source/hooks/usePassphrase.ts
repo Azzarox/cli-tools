@@ -17,9 +17,7 @@ export const usePassphrase = ({
 	capitalize,
 	numbers,
 }: PassphraseOptions) => {
-	const [passphrase, setPassphrase] = useState<string>(
-		generatePassphrase(wordCount, separator, capitalize, numbers),
-	);
+	const [passphrase, setPassphrase] = useState<string>('');
 
 	useEffect(() => {
 		setPassphrase(
