@@ -1,13 +1,33 @@
 import React, {useState} from 'react';
 import {Box, Text, useInput} from 'ink';
-import {generatePassphrase} from './utils/generatePassphrase.js';
+import {
+	generatePassphrase,
+	Separator,
+	WordCount,
+} from './utils/generatePassphrase.js';
 
 export default function App() {
-	const [passphrase, setPassphrase] = useState<string>(generatePassphrase());
+	const [wordCount, setWordCount] = useState<WordCount>(4);
+	const [separator, setSeparator] = useState<Separator>('-');
+	const [passphrase, setPassphrase] = useState<string>(
+		generatePassphrase(wordCount, separator),
+	);
 
 	useInput((input, key) => {
 		if (input === 'r') {
-			setPassphrase(generatePassphrase())
+			setPassphrase(generatePassphrase(wordCount, separator));
+		}
+
+		if (key.upArrow) {
+			setWordCount(
+				currentWordCount => Math.min(9, currentWordCount + 1) as WordCount,
+			);
+		}
+
+		if (key.downArrow) {
+			setWordCount(
+				currentWordCount => Math.max(3, currentWordCount - 1) as WordCount,
+			);
 		}
 	});
 
@@ -15,25 +35,46 @@ export default function App() {
 		<Box
 			flexDirection="column"
 			borderStyle={'round'}
-			borderColor={'greenBright'}
+			borderColor={'#12ddf4'}
 			paddingX={2}
 			gap={1}
 		>
-			<Text underline bold dimColor color={'greenBright'}>
+			<Text underline bold dimColor color={'#12ddf4'}>
 				Passphrase Generator
 			</Text>
+			<Box flexDirection="column" rowGap={1}>
+				<Text underline color='#12ddf4' dimColor>Options:</Text>
+				<Box flexDirection='column'>
+					<Text>
+						Word Count:{' '}
+						<Text underline bold dimColor color={'yellowBright'}>
+							{wordCount}
+						</Text>
+					</Text>
+					<Text>
+						Separator:{' '}
+						<Text underline bold dimColor color={'yellowBright'}>
+							{separator}
+						</Text>
+					</Text>
+				</Box>
+			</Box>
+
 			<Text>
 				Your generated passphrase:{' '}
 				<Text underline bold dimColor color={'yellowBright'}>
 					{passphrase}
 				</Text>
 			</Text>
-			<Text color="green" underline dimColor>
+			<Text color="#12ddf4" underline dimColor>
 				Instructions:
 			</Text>
 			<Box flexDirection="column">
 				<Text color={'grey'} dimColor>
 					Press 'r' to regenerate passphrase.
+				</Text>
+				<Text color={'grey'} dimColor>
+					Press 'up' or 'down' arrows to change passphrase length.
 				</Text>
 			</Box>
 		</Box>

@@ -1,7 +1,7 @@
 import {getWords} from './getWords.js';
 
-type WordCount = 3 | 4 | 5 | 6 | 7 | 8 | 9;
-type Separator = '-' | '.' | '_' | '!' | '?' | 's';
+export type WordCount = 3 | 4 | 5 | 6 | 7 | 8 | 9;
+export type Separator = '-' | '.' | '_' | '!' | '?' | 's';
 
 export const generatePassphrase = (
 	wordCount: WordCount = 4,
