@@ -16,6 +16,8 @@ import {useMode} from './hooks/useMode.js';
 import {PassphraseOptions} from './components/Options/PassphraseOptions.js';
 import {colors} from './theme.js';
 import Options from './components/Options/Options.js';
+import {usePasswordOptions} from './hooks/usePasswordOptions.js';
+import {usePINOptions} from './hooks/usePinOptions.js';
 
 export default function App() {
 	const {
@@ -28,6 +30,9 @@ export default function App() {
 		changeSeparator,
 		changeWordCount,
 	} = usePassphraseOptions();
+
+	const passwordOptions = usePasswordOptions();
+	const pinOptions = usePINOptions();
 
 	const {passphrase, regeneratePassphrase} = usePassphrase({
 		wordCount,
