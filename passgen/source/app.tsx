@@ -1,60 +1,47 @@
-import React, {useState} from 'react';
-import {Box, Newline, Text, useInput} from 'ink';
+import React from 'react';
+import {Box, Newline} from 'ink';
 
 import {usePassphraseOptions} from './hooks/usePassphraseOptions.js';
-import {usePassphrase} from './hooks/usePassphrase.js';
 import {useClipboard} from './hooks/useClipboard.js';
 import {useInputControls} from './hooks/useInputControls.js';
 
 import {Header} from './components/Header.js';
 import {Divider} from './components/Divider.js';
-import {Passphrase} from './components/Passphrase.js';
+import {GeneratedValue} from './components/Passphrase.js';
 import {Keybinds} from './components/Keybinds.js';
-import {generatePassword} from './utils/generatePassword.js';
-import {generatePIN} from './utils/generatePIN.js';
 import {useMode} from './hooks/useMode.js';
 import {PassphraseOptions} from './components/Options/PassphraseOptions.js';
-import {colors} from './theme.js';
 import Options from './components/Options/Options.js';
 import {usePasswordOptions} from './hooks/usePasswordOptions.js';
 import {usePINOptions} from './hooks/usePinOptions.js';
+import {useGenerator} from './hooks/useGenerator.js';
+import {PasswordOptions} from './components/Options/PasswordOptions.js';
+import {PinOptions} from './components/Options/PinOptions.js';
 
 export default function App() {
-	const {
-		wordCount,
-		separator,
-		capitalize,
-		numbers,
-		toggleCapitalization,
-		toggleNumbers,
-		changeSeparator,
-		changeWordCount,
-	} = usePassphraseOptions();
+	const modeHook = useMode();
 
+	const passphraseOptions = usePassphraseOptions();
 	const passwordOptions = usePasswordOptions();
 	const pinOptions = usePINOptions();
 
-	const {passphrase, regeneratePassphrase} = usePassphrase({
-		wordCount,
-		separator,
-		capitalize,
-		numbers,
-	});
+	const generator = useGenerator(
+		modeHook.mode,
+		passphraseOptions,
+		passwordOptions,
+		pinOptions,
+	);
 
 	const {copy, copied} = useClipboard();
 
-	const {mode, changeMode} = useMode();
-
-	useInputControls({
-		passphrase,
-		regeneratePassphrase,
-		changeWordCount,
-		changeSeparator,
-		toggleCapitalization,
-		toggleNumbers,
+	useInputControls(
+		modeHook,
+		generator,
+		passphraseOptions,
+		passwordOptions,
+		pinOptions,
 		copy,
-		changeMode,
-	});
+	);
 
 	return (
 		<Box
@@ -69,32 +56,21 @@ export default function App() {
 			<Header title="PASSPHRASE GENERATOR" />
 			<Newline />
 
-			{mode === 'passphrase' && (
-				<PassphraseOptions
-					mode={mode}
-					wordCount={wordCount}
-					separator={separator}
-					capitalize={capitalize}
-					numbers={numbers}
-				/>
+			{modeHook.mode === 'passphrase' && (
+				<PassphraseOptions mode={modeHook.mode} options={passphraseOptions} />
 			)}
-			{mode === 'password' && (
-				<>
-					<Options>
-						<Options.Mode mode={mode} />
-					</Options>
-				</>
+			{modeHook.mode === 'password' && (
+				<PasswordOptions mode={modeHook.mode} options={passwordOptions} />
 			)}
-			{mode === 'PIN' && (
-				<Options>
-					<Options.Mode mode={mode} />
-				</Options>
+			{modeHook.mode === 'PIN' && (
+				<PinOptions mode={modeHook.mode} options={pinOptions} />
 			)}
-			<Newline></Newline>
+			
+			<Newline />
 			<Newline />
 			<Divider />
 			<Newline />
-			<Passphrase value={passphrase} />
+			<GeneratedValue value={generator.generated} />
 			<Newline />
 			<Keybinds copied={copied} />
 		</Box>

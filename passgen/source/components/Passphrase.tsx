@@ -2,11 +2,11 @@ import React from 'react';
 import {Text} from 'ink';
 import {colors} from '../theme.js';
 
-interface PassphraseProps {
+type Props = {
 	value: string;
-}
+};
 
-export function Passphrase({value}: PassphraseProps) {
+export function GeneratedValue({value}: Props) {
 	return (
 		<Text color={colors.yellow} bold>
 			{value}
