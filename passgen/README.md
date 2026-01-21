@@ -16,18 +16,46 @@ npm link
 
 ```
 $ passgen
+
+$ passgen --help
 ```
 
-### Controls
+| Key | Action            |
+| --- | ----------------- |
+| r   | Regenerate        |
+| c   | Copy to clipboard |
+| m   | Change mode       |
 
-| Key | Action |
-|-----|--------|
-| up/down | Change word count (3-9) |
-| s | Cycle separator (- . _ ! ? space) |
-| C | Toggle capitalization |
-| N | Toggle numbers |
-| r | Regenerate passphrase |
-| c | Copy to clipboard |
+---
+
+### Passphrase mode
+
+| Key           | Action                              |
+| ------------- | ----------------------------------- |
+| ↑ / ↓         | Change word count (3–9)             |
+| s             | Cycle separator (`- . _ ! ? space`) |
+| **Shift + C** | Toggle capitalization               |
+| **Shift + N** | Toggle numbers                      |
+
+---
+
+### Password mode
+
+| Key           | Action                         |
+| ------------- | ------------------------------ |
+| ↑ / ↓         | Change password length (12-32) |
+| **Shift + S** | Toggle symbols                 |
+| **Shift + N** | Toggle numbers                 |
+
+---
+
+### PIN mode
+
+| Key   | Action                   |
+| ----- | ------------------------ |
+| ↑ / ↓ | Change PIN length (6-10) |
+
+---
 
 ## Wordlist
 

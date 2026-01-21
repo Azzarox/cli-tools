@@ -6,20 +6,39 @@ import App from './app.js';
 
 meow(
 	`
-	Usage
-	  $ passgen
+Usage
+  $ passgen
 
-	Controls
-	  up/down    Change word count (3-9)
-	  s          Cycle separator (- . _ ! ? space)
-	  C          Toggle capitalization
-	  N          Toggle numbers
-	  r          Regenerate passphrase
-	  c          Copy to clipboard
+Modes
+  passphrase   Word-based passphrase (default)
+  password     Random character password
+  PIN          Numeric PIN
+
+Global controls
+  r            Regenerate
+  c            Copy to clipboard
+  m            Change mode
+
+Passphrase mode
+  ↑ / ↓        Change word count (3–9)
+  s            Cycle separator (- . _ ! ? space)
+  Shift+C      Toggle capitalization
+  Shift+N      Toggle numbers
+
+Password mode
+  ↑ / ↓        Change length (12-32)
+  Shift+S      Toggle symbols
+  Shift+N      Toggle numbers
+
+PIN mode
+  ↑ / ↓        Change length (6-10)
+
+Tips
+  • Use 'm' to switch modes interactively
+  • Press 'h' in the UI to toggle help
 `,
 	{
 		importMeta: import.meta,
 	},
 );
-
 render(<App />);
