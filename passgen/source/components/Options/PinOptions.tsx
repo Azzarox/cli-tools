@@ -4,6 +4,7 @@ import Options, {IOptions} from './Options.js';
 import {Text} from 'ink';
 import {colors} from '../../theme.js';
 import {usePINOptions} from '../../hooks/usePinOptions.js';
+import Divider from 'ink-divider';
 
 interface PinOptions extends IOptions {
 	options: ReturnType<typeof usePINOptions>;
