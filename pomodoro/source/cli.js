@@ -51,4 +51,4 @@ const cli = meow(
     },
 );
 
-render(<App {...cli.flags} />);
+render(<App {...cli.flags} />, {exitOnCtrlC: true});

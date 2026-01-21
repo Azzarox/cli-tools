@@ -1,10 +1,13 @@
-import React, {useState, useEffect, useCallback} from 'react';
+import React, {useEffect, useCallback} from 'react';
 import {Text, Box, useInput, Newline} from 'ink';
 import BigText from 'ink-big-text';
+import notifier from 'node-notifier';
 import {useValidateArguments} from './hooks/useValidateArguments.js';
 import {useMode} from './hooks/useMode.js';
 import {useTimer} from './hooks/useTimer.js';
-import notifier from 'node-notifier';
+import {ProgressBar} from './components/ProgressBar.js';
+import {StatusIndicator} from './components/StatusIndicator.js';
+import {calculateProgress} from './utils/progress.js';
 
 const WORK_MINUTES = 25;
 const BREAK_MINUTES = 5;
@@ -27,6 +30,7 @@ export default function App({min = WORK_MINUTES, mode = 'work'}) {
 	}, [toggleMode]);
 
 	const timer = useTimer(validMinutes, handleTimerComplete);
+	const initialMinutes = modeValue === 'work' ? validMinutes : BREAK_MINUTES;
 
 	useEffect(() => {
 		const newMinutes = modeValue === 'work' ? validMinutes : BREAK_MINUTES;
@@ -43,29 +47,29 @@ export default function App({min = WORK_MINUTES, mode = 'work'}) {
 		if (input === 'q') process.exit(0);
 	});
 
-	const timerText = `${timer.minutes
-		.toString()
-		.padStart(2, '0')}:${timer.seconds.toString().padStart(2, '0')}`;
+	const timerText = `${timer.minutes.toString().padStart(2, '0')}:${timer.seconds.toString().padStart(2, '0')}`;
+	const progressPercent = calculateProgress(initialMinutes, timer.minutes, timer.seconds);
 
-	const modeColors = timer.isStarted
-		? modeValue === 'work'
-			? ['white', 'green']
-			: ['white', 'green']
-		: modeValue === 'work'
-		? ['#FFA500', 'white']
-		: ['blue', 'white'];
+	const isWork = modeValue === 'work';
+	const accentColor = isWork ? 'red' : 'cyan';
+	const timerColors = timer.isStarted
+		? isWork ? ['red', 'yellow'] : ['cyan', 'green']
+		: ['gray', 'white'];
 
 	return (
 		<Box flexDirection="column" paddingTop={1}>
-			<Box flexDirection="column" alignItems="center" paddingBottom={2}>
-				<Text color="green" bold>
-					🍅 Pomodoro Timer 🍅
+			<Box flexDirection="column" alignItems="center" paddingBottom={1}>
+				<Text color={accentColor} bold>
+					🍅 POMODORO TIMER 🍅
 				</Text>
 				<Newline />
-				<Text color={modeValue === 'work' ? 'red' : 'blue'} bold>
-					Mode: {modeValue.toUpperCase()}
+				<StatusIndicator isRunning={timer.isStarted} />
+				<BigText colors={timerColors} text={timerText} font="block" />
+				<ProgressBar percent={progressPercent} width={30} color={accentColor} />
+				<Newline />
+				<Text color={accentColor} bold>
+					{isWork ? '💼 WORK SESSION' : '☕ BREAK TIME'}
 				</Text>
-				<BigText colors={modeColors} text={timerText} font="block"></BigText>
 			</Box>
 			<Box flexDirection="column" alignItems="flex-start">
 				<Text color="gray" dimColor>
