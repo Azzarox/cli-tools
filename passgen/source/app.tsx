@@ -1,5 +1,5 @@
-import React from 'react';
-import {Box, Newline, Text} from 'ink';
+import React, {useState} from 'react';
+import {Box, Newline, Text, useInput} from 'ink';
 
 import {usePassphraseOptions} from './hooks/usePassphraseOptions.js';
 import {usePassphrase} from './hooks/usePassphrase.js';
@@ -8,11 +8,14 @@ import {useInputControls} from './hooks/useInputControls.js';
 
 import {Header} from './components/Header.js';
 import {Divider} from './components/Divider.js';
-import {Options} from './components/Options.js';
 import {Passphrase} from './components/Passphrase.js';
 import {Keybinds} from './components/Keybinds.js';
 import {generatePassword} from './utils/generatePassword.js';
 import {generatePIN} from './utils/generatePIN.js';
+import {useMode} from './hooks/useMode.js';
+import {PassphraseOptions} from './components/Options/PassphraseOptions.js';
+import {colors} from './theme.js';
+import Options from './components/Options/Options.js';
 
 export default function App() {
 	const {
@@ -35,6 +38,8 @@ export default function App() {
 
 	const {copy, copied} = useClipboard();
 
+	const {mode, changeMode} = useMode();
+
 	useInputControls({
 		passphrase,
 		regeneratePassphrase,
@@ -43,6 +48,7 @@ export default function App() {
 		toggleCapitalization,
 		toggleNumbers,
 		copy,
+		changeMode,
 	});
 
 	return (
@@ -57,12 +63,29 @@ export default function App() {
 		>
 			<Header title="PASSPHRASE GENERATOR" />
 			<Newline />
-			<Options
-				wordCount={wordCount}
-				separator={separator}
-				capitalize={capitalize}
-				numbers={numbers}
-			/>
+
+			{mode === 'passphrase' && (
+				<PassphraseOptions
+					mode={mode}
+					wordCount={wordCount}
+					separator={separator}
+					capitalize={capitalize}
+					numbers={numbers}
+				/>
+			)}
+			{mode === 'password' && (
+				<>
+					<Options>
+						<Options.Mode mode={mode} />
+					</Options>
+				</>
+			)}
+			{mode === 'PIN' && (
+				<Options>
+					<Options.Mode mode={mode} />
+				</Options>
+			)}
+			<Newline></Newline>
 			<Newline />
 			<Divider />
 			<Newline />

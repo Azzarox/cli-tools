@@ -8,6 +8,7 @@ type Props = {
 	toggleCapitalization: () => void;
 	toggleNumbers: () => void;
 	copy: (text: string) => void;
+	changeMode: () => void;
 };
 
 export const useInputControls = ({
@@ -18,6 +19,7 @@ export const useInputControls = ({
 	toggleCapitalization,
 	toggleNumbers,
 	copy,
+	changeMode,
 }: Props) => {
 	useInput((input, key) => {
 		if (input === 'r') {
@@ -46,6 +48,10 @@ export const useInputControls = ({
 
 		if (input.toLowerCase() === 'n' && key.shift) {
 			toggleNumbers();
+		}
+
+		if (input === 'm') {
+			changeMode()
 		}
 	});
 };
