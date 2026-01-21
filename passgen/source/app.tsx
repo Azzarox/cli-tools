@@ -1,5 +1,5 @@
 import React from 'react';
-import {Box, Newline} from 'ink';
+import {Box, Newline, Text} from 'ink';
 
 import {usePassphraseOptions} from './hooks/usePassphraseOptions.js';
 import {usePassphrase} from './hooks/usePassphrase.js';
@@ -11,6 +11,8 @@ import {Divider} from './components/Divider.js';
 import {Options} from './components/Options.js';
 import {Passphrase} from './components/Passphrase.js';
 import {Keybinds} from './components/Keybinds.js';
+import {generatePassword} from './utils/generatePassword.js';
+import {generatePIN} from './utils/generatePIN.js';
 
 export default function App() {
 	const {
@@ -70,3 +72,15 @@ export default function App() {
 		</Box>
 	);
 }
+
+// export const Test = () => {
+// 	const pass = generatePassword(38, true, true);
+// 	const pin = generatePIN();
+
+// 	return (
+// 		<>
+// 			<Text>{pass}</Text>
+// 			<Text>{pin}</Text>
+// 		</>
+// 	);
+// };

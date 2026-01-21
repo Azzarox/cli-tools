@@ -1,5 +1,6 @@
 import {useState} from 'react';
-import {WordCount, Separator, SEPARATORS} from '../utils/generatePassphrase.js';
+import {WordCount, Separator} from '../utils/generatePassphrase.js';
+import { SEPARATORS } from '../utils/consts/generationConsts.js';
 
 export const usePassphraseOptions = () => {
 	const [wordCount, setWordCount] = useState<WordCount>(4);
