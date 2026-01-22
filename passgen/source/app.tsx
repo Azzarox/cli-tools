@@ -47,8 +47,6 @@ export default function App() {
 	return (
 		<Box flexDirection="column">
 			<Box
-				minHeight={20}
-				minWidth={80}
 				flexDirection="column"
 				paddingX={2}
 				paddingY={1}
@@ -75,6 +73,7 @@ export default function App() {
 				<Box height={1} />
 
 				<Keybinds copied={copied} />
+				
 			</Box>
 		</Box>
 	);

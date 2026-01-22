@@ -20,6 +20,7 @@ export const useInputControls = (
 
 		if (input === 'c') copy(generator.generated);
 		if (input === 'm') changeMode();
+		if (input === 'q') process.exit(0)
 		if (mode === 'passphrase') {
 			if (key.upArrow) passphraseOptions.changeWordCount('increase');
 			if (key.downArrow) passphraseOptions.changeWordCount('decrease');

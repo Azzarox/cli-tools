@@ -20,11 +20,12 @@ $ passgen
 $ passgen --help
 ```
 
-| Key | Action            |
-| --- | ----------------- |
-| r   | Regenerate        |
-| c   | Copy to clipboard |
-| m   | Change mode       |
+| Key        | Action            |
+| ---------- | ----------------- |
+| r          | Regenerate        |
+| c          | Copy to clipboard |
+| m          | Change mode       |
+| q / Ctrl+C | Exit              |
 
 ---
 

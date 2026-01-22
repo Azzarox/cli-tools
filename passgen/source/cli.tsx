@@ -18,6 +18,7 @@ Global controls
   r            Regenerate
   c            Copy to clipboard
   m            Change mode
+  q / Ctrl+C   Exit
 
 Passphrase mode
   ↑ / ↓        Change word count (3–9)
@@ -35,7 +36,7 @@ PIN mode
 
 Tips
   • Use 'm' to switch modes interactively
-  • Press 'h' in the UI to toggle help
+  • Press 'q' or 'Ctrl+C' to exit.
 `,
 	{
 		importMeta: import.meta,

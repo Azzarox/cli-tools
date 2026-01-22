@@ -12,12 +12,14 @@ export function Keybinds({copied}: KeybindsProps) {
 	}
 
 	return (
-		<Text>
-			<Text color={colors.gray}>[</Text>
-			<Text color={colors.yellow}>r</Text>
-			<Text color={colors.gray}>] regenerate [</Text>
-			<Text color={colors.yellow}>c</Text>
-			<Text color={colors.gray}>] copy</Text>
-		</Text>
+		<>
+			<Text>
+				<Text color={colors.gray}>[</Text>
+				<Text color={colors.yellow}>r</Text>
+				<Text color={colors.gray}>] regenerate [</Text>
+				<Text color={colors.yellow}>c</Text>
+				<Text color={colors.gray}>] copy</Text>
+			</Text>
+		</>
 	);
 }
