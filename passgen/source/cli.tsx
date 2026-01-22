@@ -41,4 +41,4 @@ Tips
 		importMeta: import.meta,
 	},
 );
-render(<App />);
+render(<App />, {exitOnCtrlC: true});

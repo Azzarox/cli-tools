@@ -47,7 +47,8 @@ export default function App() {
 	return (
 		<Box flexDirection="column">
 			<Box
-				width={50}
+				minHeight={20}
+				minWidth={80}
 				flexDirection="column"
 				paddingX={2}
 				paddingY={1}
@@ -55,7 +56,7 @@ export default function App() {
 				borderColor="yellowBright"
 				alignItems="center"
 			>
-				<Header title="PASSPHRASE GENERATOR" />
+				<Header title=" GENERATOR" mode={modeHook.mode} />
 				<Box height={2} />
 				{modeHook.mode === 'passphrase' && (
 					<PassphraseOptions mode={modeHook.mode} options={passphraseOptions} />

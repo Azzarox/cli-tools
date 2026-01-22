@@ -1,6 +1,6 @@
-# Passphrase Generator
+# Generator
 
-Interactive CLI passphrase generator using the EFF Diceware wordlist.
+Interactive CLI generator of passphrases, password or PIN.
 
 ## Install
 
