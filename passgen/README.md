@@ -4,6 +4,18 @@ Interactive CLI generator of passphrases, password or PIN.
 
 ## Install
 
+Install the CLI globally via npm:
+
+```bash
+npm install -g @azzarox/passgen
+```
+
+This will make `passgen` command available anywhere in your terminal.
+
+## Quick Start (Local/Development)
+
+Clone the repository and use `npm link` to test locally:
+
 ```bash
 git clone <repo>
 cd passgen
@@ -12,11 +24,11 @@ npm run build
 npm link
 ```
 
-## Usage
+This will create a **symlink** so you can run `passgen` from your local build without publishing to `npm`.
 
+## Usage
 ```
 $ passgen
-
 $ passgen --help
 ```
 

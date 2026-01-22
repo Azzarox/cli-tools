@@ -1,8 +1,10 @@
 {
-	"name": "passgen",
-	"version": "0.0.0",
+	"name": "@azzarox/passgen",
+	"version": "0.1.0",
 	"license": "MIT",
-	"bin": "dist/cli.js",
+	"bin": {
+		"passgen": "dist/cli.js"
+	},
 	"type": "module",
 	"engines": {
 		"node": ">=16"
