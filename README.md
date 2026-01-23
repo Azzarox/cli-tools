@@ -14,9 +14,9 @@ The focus is on clean UX, fast feedback, and experimenting with terminal-based i
 
 ###  Passgen (Credential Generator)
 
-Generate secure, customizable passwords directly from your terminal.
+Generate secure, customizable credentials directly from your terminal.
 
-👉 [View Passgen README](https://github.com/Azzarox/cli-tools/tree/main/passgen#readme)
+👉 [View README](https://github.com/Azzarox/cli-tools/tree/main/passgen#readme)
 
 ---
 
@@ -24,7 +24,7 @@ Generate secure, customizable passwords directly from your terminal.
 
 A simple Pomodoro timer to help you stay focused and manage work sessions effectively.
 
-👉 [View Pomodoro README](https://github.com/Azzarox/cli-tools/tree/main/pomodoro#readme)
+👉 [View README](https://github.com/Azzarox/cli-tools/tree/main/pomodoro#readme)
 
 ---
 
@@ -32,7 +32,7 @@ A simple Pomodoro timer to help you stay focused and manage work sessions effect
 
 A minimal todo manager for tracking tasks straight from the CLI.
 
-👉 [View Todo README](https://github.com/Azzarox/cli-tools/tree/main/todo#readme)
+👉 [View README](https://github.com/Azzarox/cli-tools/tree/main/todo#readme)
 
 ## Tech Stack
 
