@@ -1,6 +1,6 @@
-# Generator
+# Credential Generator
 
-Interactive CLI generator of passphrases, password or PIN.
+Interactive CLI credential generator of passphrases, password or PIN.
 
 ## Install
 
