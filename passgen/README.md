@@ -72,7 +72,9 @@ $ passgen --help
 
 ## Wordlist
 
-Uses the EFF large wordlist for generating secure, memorable passphrases.
+This project uses the EFF Large Wordlist to generate secure and memorable passphrases.
+The wordlist is provided by the Electronic Frontier Foundation (EFF) and is included for offline use.
+
 
 ```bash
 curl https://www.eff.org/files/2016/07/18/eff_large_wordlist.txt -o source/data/wordlist.txt
