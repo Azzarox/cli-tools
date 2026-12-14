@@ -1,6 +1,25 @@
 {
 	"name": "todo",
 	"version": "0.0.0",
+	"description": "Minimal interactive todo manager for the terminal.",
+	"keywords": [
+		"todo",
+		"tasks",
+		"cli",
+		"terminal",
+		"ink",
+		"react"
+	],
+	"author": "Azzarox",
+	"homepage": "https://github.com/Azzarox/cli-tools/tree/main/todo#readme",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/Azzarox/cli-tools.git",
+		"directory": "todo"
+	},
+	"bugs": {
+		"url": "https://github.com/Azzarox/cli-tools/issues"
+	},
 	"license": "MIT",
 	"bin": "dist/cli.js",
 	"type": "module",

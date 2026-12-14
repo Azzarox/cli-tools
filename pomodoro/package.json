@@ -1,6 +1,26 @@
 {
 	"name": "pomodoro",
 	"version": "0.0.0",
+	"description": "Pomodoro timer for the terminal with work and break sessions, a progress bar and notifications.",
+	"keywords": [
+		"pomodoro",
+		"timer",
+		"productivity",
+		"cli",
+		"terminal",
+		"ink",
+		"react"
+	],
+	"author": "Azzarox",
+	"homepage": "https://github.com/Azzarox/cli-tools/tree/main/pomodoro#readme",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/Azzarox/cli-tools.git",
+		"directory": "pomodoro"
+	},
+	"bugs": {
+		"url": "https://github.com/Azzarox/cli-tools/issues"
+	},
 	"license": "MIT",
 	"bin": "dist/cli.js",
 	"type": "module",

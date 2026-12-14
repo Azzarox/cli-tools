@@ -1,58 +1,89 @@
+<div align="center">
+
 # CLI Tools
 
-A collection of small, interactive **command-line tools** built as a hobby project.
-The focus is on clean UX, fast feedback, and experimenting with terminal-based interfaces using React.
+A collection of small, interactive command-line tools built as a hobby project.
+The focus is on clean UX, fast feedback and experimenting with terminal interfaces using React.
 
-##  Features
+[![npm](https://img.shields.io/npm/v/@azzarox/passgen?label=passgen&color=cb3837&logo=npm&logoColor=white)](https://www.npmjs.com/package/@azzarox/passgen)
+[![MIT License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-* Interactive CLI interfaces
-* Built with modern React tooling
-* Lightweight, fast, and easy to use
-* Designed for daily productivity and fun experiments
+</div>
 
-##  Tools Included
-
-###  Passgen (Credential Generator)
-
-Generate secure, customizable credentials directly from your terminal.
-
-👉 [View README](https://github.com/Azzarox/cli-tools/tree/main/passgen#readme)
+| Tool | What it does | Get it |
+| --- | --- | --- |
+| [**Passgen**](#passgen) | Credential generator for passphrases, passwords and PINs | `npm install -g @azzarox/passgen` |
+| [**Pomodoro**](#pomodoro) | Work and break timer with a progress bar | [Run from source](#run-from-source) |
+| [**Todo**](#todo) | Terminal task manager | [Run from source](#run-from-source) |
 
 ---
 
-### Pomodoro Timer
+## Passgen
 
-A simple Pomodoro timer to help you stay focused and manage work sessions effectively.
+A terminal generator for secure passphrases, passwords and PINs, with options you adjust live from the keyboard. Install it globally from npm and run it with `passgen`.
 
-👉 [View README](https://github.com/Azzarox/cli-tools/tree/main/pomodoro#readme)
+```bash
+npm install -g @azzarox/passgen
+passgen
+```
+
+<img src="docs/passgen.gif" alt="Passgen demo" width="720">
+
+More details can be found in the [passgen README](passgen/README.md) or on [npm](https://www.npmjs.com/package/@azzarox/passgen).
 
 ---
 
-### Todo
+## Pomodoro
 
-A minimal todo manager for tracking tasks straight from the CLI.
+A Pomodoro timer with work and break sessions, a progress bar and a notification when a session ends. Follow the [setup instructions](#run-from-source) to try it out.
 
-👉 [View README](https://github.com/Azzarox/cli-tools/tree/main/todo#readme)
+<img src="docs/pomodoro.gif" alt="Pomodoro demo" width="720">
 
-## Tech Stack
+More details can be found in the [pomodoro README](pomodoro/README.md).
 
-* **React**
-* **Ink** (React renderer for command-line interfaces)
-* **Node.js**
+---
 
-## Getting Started
+## Todo
 
-Each tool lives in its own directory and includes setup and usage instructions in its respective README.
+A minimal terminal todo manager for adding, completing, deleting and filtering tasks. Follow the [setup instructions](#run-from-source) to try it out.
+
+<img src="docs/todo.gif" alt="Todo demo" width="720">
+
+More details can be found in the [todo README](todo/README.md).
+
+---
+
+## Run from source
+
+To run any of the tools from source, clone the repository and follow the steps below.
 
 ```bash
 git clone https://github.com/Azzarox/cli-tools.git
-cd cli-tools
+cd cli-tools/pomodoro   # or passgen, todo
+npm install
+npm run build
+npm link
 ```
+
+After `npm link` the command (`pomodoro`, `todo` or `passgen`) is available in the terminal.
+
+---
+
+## Tech stack
+
+![React](https://img.shields.io/badge/React-20232A?logo=react&logoColor=61DAFB)
+![Ink](https://img.shields.io/badge/Ink-000000?logo=react&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-339933?logo=nodedotjs&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)
+![ava](https://img.shields.io/badge/ava-4B0CAC?logo=ava&logoColor=white)
+
+---
 
 ## Purpose
 
-This repository exists mainly as a playground to:
+The repository is a hands-on playground for terminal UX and Ink, built around small tools that are useful in everyday work.
 
-* Explore CLI UX design
-* Learn and experiment with Ink
-* Build small but useful tools for everyday use
+## License
+
+Released under the [MIT License](LICENSE).

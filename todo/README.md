@@ -1,12 +1,23 @@
-# Todo CLI
+# Todo
 
-Interactive terminal-based todo list built with Ink.
- 
+A minimal terminal todo manager for adding, completing, deleting and filtering tasks.
+
+<img src="../docs/todo.gif" alt="Todo demo" width="720">
+
+## Features
+
+- Add, complete and delete tasks
+- Filter by all, completed or incomplete
+- Separate view and add modes
+- Keyboard-driven navigation
+
 ## Install
 
+### From source
+
 ```bash
-git clone <repo>
-cd todo
+git clone https://github.com/Azzarox/cli-tools.git
+cd cli-tools/todo
 npm install
 npm run build
 npm link
@@ -14,26 +25,29 @@ npm link
 
 ## Usage
 
-```
-$ todo
+```bash
+todo
 ```
 
-### Controls
+## Keys
 
 | Key | Action |
-|-----|--------|
-| up/down | Navigate between todos |
-| Enter | Toggle todo completion |
-| a | Switch to Add mode |
-| v | Switch to View mode |
-| d | Delete selected todo |
-| f | Cycle filter (All/Completed/Incomplete) |
-| Escape | Cancel adding todo |
+| --- | --- |
+| `↑` / `↓` | Move between tasks |
+| `Enter` | Toggle task completion |
+| `a` | Switch to add mode |
+| `v` | Switch to view mode |
+| `d` | Delete the selected task |
+| `f` | Cycle the filter (all, completed, incomplete) |
+| `Esc` | Cancel adding a task |
 
 ## Development
 
 ```bash
-npm run dev      # Watch mode
-npm run build    # Build
-npm link         # Link globally after build
+npm run dev      # watch mode
+npm run build    # build
 ```
+
+## License
+
+Released under the [MIT License](../LICENSE).

@@ -1,3 +1,4 @@
+import {randomInt} from 'node:crypto';
 import {LETTERS, NUMBERS, SYMBOLS} from './consts/generationConsts.js';
 
 export const generatePassword = (
@@ -10,6 +11,6 @@ export const generatePassword = (
 	if (includeSymbols) charset += SYMBOLS;
 
 	return Array.from({length}, () => {
-		return charset[Math.floor(Math.random() * charset.length)];
+		return charset[randomInt(charset.length)];
 	}).join('');
 };

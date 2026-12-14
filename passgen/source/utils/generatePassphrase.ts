@@ -1,3 +1,4 @@
+import {randomInt} from 'node:crypto';
 import { SEPARATORS } from './consts/generationConsts.js';
 import {getWords} from './getWords.js';
 
@@ -20,7 +21,7 @@ export const generatePassphrase = (
 	const words = getWords();
 
 	let selectedWords = Array.from({length: wordCount}, () => {
-		const randomIndex = Math.floor(Math.random() * words.length);
+		const randomIndex = randomInt(words.length);
 		return words[randomIndex]! 
 	});
 
@@ -29,8 +30,8 @@ export const generatePassphrase = (
 	}
 
     if(numbers) {
-        const randomWordIndex = Math.floor(Math.random() * selectedWords.length);
-        const randomNumber = Math.floor(Math.random() * 10);
+        const randomWordIndex = randomInt(selectedWords.length);
+        const randomNumber = randomInt(10);
         selectedWords[randomWordIndex] = selectedWords[randomWordIndex]! + randomNumber;
     }
 

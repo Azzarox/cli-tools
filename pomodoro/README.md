@@ -1,81 +1,60 @@
-# 🍅 Pomodoro CLI
+# Pomodoro
 
-A simple and beautiful Pomodoro timer for your terminal. Stay focused, take breaks, and boost your productivity!
+A Pomodoro timer with work and break sessions, a progress bar and a notification when a session ends.
+
+<img src="../docs/pomodoro.gif" alt="Pomodoro demo" width="720">
 
 ## Features
 
-- Customizable work sessions (default: 25 minutes)
-- Automatic break periods (5 minutes)
-- Color-coded timer states
-- Simple keyboard controls
-- Audio notifications when sessions complete
+- Customizable work sessions (25 minutes by default)
+- Automatic 5-minute breaks
+- Color-coded timer states and a progress bar
+- Desktop notification with sound when a session ends
 
-## Quick Start
+## Install
+
+### From source
 
 ```bash
-# Clone the repository
-git clone https://github.com/yourusername/pomodoro-cli
-cd pomodoro-cli
-
-# Install dependencies
+git clone https://github.com/Azzarox/cli-tools.git
+cd cli-tools/pomodoro
 npm install
-
-# Link globally (makes 'pomodoro' command available everywhere)
+npm run build
 npm link
-
-# Run it!
-pomodoro
 ```
 
 ## Usage
 
-### Basic Commands
-
 ```bash
-# Start with defaults (25 min work session)
-pomodoro
-
-# Custom work duration
-pomodoro --min=30
-
-# Start in break mode
-pomodoro --mode=break
-
-# Combine options
-pomodoro --min=45 --mode=work
+pomodoro                        # 25-minute work session
+pomodoro --min=30               # custom work duration
+pomodoro --mode=break           # start in break mode
+pomodoro --min=45 --mode=work   # combine options
 ```
 
-### Keyboard Controls
+## Keys
 
-| Key | Action                          |
-| --- | ------------------------------- |
-| `s` | Start/Stop timer                |
-| `m` | Toggle between work/break modes |
-| `r` | Reset timer                     |
-| `q` | Quit                            |
-
-## Example Workflow
-
-1. Run `pomodoro` to start a 25-minute work session
-2. Press `s` to start the timer
-3. Focus on your work until the timer completes
-4. Timer automatically switches to a 5-minute break
-5. Press `s` to start your break
-6. Repeat!
+| Key | Action |
+| --- | --- |
+| `s` | Start or stop the timer |
+| `m` | Switch between work and break |
+| `r` | Reset the timer |
+| `q` | Quit |
 
 ## Options
 
-| Option   | Type   | Default | Description                      |
-| -------- | ------ | ------- | -------------------------------- |
-| `--min`  | number | 25      | Work session duration in minutes |
-| `--mode` | string | 'work'  | Starting mode: 'work' or 'break' |
+| Option | Type | Default | Description |
+| --- | --- | --- | --- |
+| `--min` | number | 25 | Work session duration in minutes |
+| `--mode` | string | `work` | Starting mode, `work` or `break` |
 
 ## Development
 
 ```bash
-# Run in development mode (auto-reload on changes)
-npm run dev
-
-# In another terminal, test your changes
-pomodoro
+npm run dev      # watch mode
+npm run build    # build
 ```
+
+## License
+
+Released under the [MIT License](../LICENSE).

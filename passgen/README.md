@@ -1,89 +1,91 @@
-# Credential Generator
+# Passgen
 
-Interactive CLI credential generator of passphrases, password or PIN.
+A terminal generator for secure passphrases, passwords and PINs.
+
+<img src="https://raw.githubusercontent.com/Azzarox/cli-tools/main/docs/passgen.gif" alt="Passgen demo" width="720">
+
+## Features
+
+- Passphrase, password and PIN modes
+- Options adjusted live from the keyboard
+- One-key copy to the clipboard
+- Passphrases built from the EFF Large Wordlist
 
 ## Install
 
-Install the CLI globally via npm:
+### From npm
 
 ```bash
 npm install -g @azzarox/passgen
 ```
 
-This will make `passgen` command available anywhere in your terminal.
-
-## Quick Start (Local/Development)
-
-Clone the repository and use `npm link` to test locally:
+### From source
 
 ```bash
-git clone <repo>
-cd passgen
+git clone https://github.com/Azzarox/cli-tools.git
+cd cli-tools/passgen
 npm install
 npm run build
 npm link
 ```
 
-This will create a **symlink** so you can run `passgen` from your local build without publishing to `npm`.
-
 ## Usage
-```
-$ passgen
-$ passgen --help
+
+```bash
+passgen
+passgen --help
 ```
 
-| Key        | Action            |
-| ---------- | ----------------- |
-| r          | Regenerate        |
-| c          | Copy to clipboard |
-| m          | Change mode       |
-| q / Ctrl+C | Exit              |
+## Keys
 
----
+### General
+
+| Key | Action |
+| --- | --- |
+| `r` | Regenerate |
+| `c` | Copy to clipboard |
+| `m` | Change mode |
+| `q` / `Ctrl+C` | Exit |
 
 ### Passphrase mode
 
-| Key           | Action                              |
-| ------------- | ----------------------------------- |
-| ↑ / ↓         | Change word count (3–9)             |
-| s             | Cycle separator (`- . _ ! ? space`) |
-| **Shift + C** | Toggle capitalization               |
-| **Shift + N** | Toggle numbers                      |
-
----
+| Key | Action |
+| --- | --- |
+| `↑` / `↓` | Change word count (3-9) |
+| `s` | Cycle separator (`-` `.` `_` `!` `?` space) |
+| `Shift+C` | Toggle capitalization |
+| `Shift+N` | Toggle numbers |
 
 ### Password mode
 
-| Key           | Action                         |
-| ------------- | ------------------------------ |
-| ↑ / ↓         | Change password length (12-32) |
-| **Shift + S** | Toggle symbols                 |
-| **Shift + N** | Toggle numbers                 |
-
----
+| Key | Action |
+| --- | --- |
+| `↑` / `↓` | Change password length (12-32) |
+| `Shift+S` | Toggle symbols |
+| `Shift+N` | Toggle numbers |
 
 ### PIN mode
 
-| Key   | Action                   |
-| ----- | ------------------------ |
-| ↑ / ↓ | Change PIN length (6-10) |
+| Key | Action |
+| --- | --- |
+| `↑` / `↓` | Change PIN length (6-10) |
 
----
+## Development
+
+```bash
+npm run dev      # watch mode
+npm run build    # build
+npx ava          # run the tests
+```
 
 ## Wordlist
 
-This project uses the EFF Large Wordlist to generate secure and memorable passphrases.
-The wordlist is provided by the Electronic Frontier Foundation (EFF) and is included for offline use.
-
+Passphrases use the EFF Large Wordlist, provided by the Electronic Frontier Foundation and licensed under [CC BY 3.0 US](https://creativecommons.org/licenses/by/3.0/us/). It is included for offline use and can be downloaded again with:
 
 ```bash
 curl https://www.eff.org/files/2016/07/18/eff_large_wordlist.txt -o source/data/wordlist.txt
 ```
 
-## Development
+## License
 
-```bash
-npm run dev      # Watch mode
-npm run build    # Build
-npm link         # Link globally after build
-```
+Released under the [MIT License](LICENSE).

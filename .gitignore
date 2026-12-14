@@ -1,0 +1,7 @@
+node_modules
+dist
+.vscode/
+.claude/
+.npmrc
+.env
+.DS_Store
